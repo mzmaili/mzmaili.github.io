@@ -732,13 +732,12 @@ pre {
   }
 
   .site-nav {
-    display: none;
     width: 100%;
     order: 10;
   }
 
-  .site-nav.is-open {
-    display: block;
+  .nav-ready .site-nav:not(.is-open) {
+    display: none;
   }
 
   .site-nav ul {
@@ -753,7 +752,7 @@ pre {
     display: block;
   }
 
-  .nav-toggle {
+  .nav-ready .nav-toggle {
     display: flex;
   }
 

@@ -1147,15 +1147,10 @@
   opacity: 1;
 }
 
-.reveal {
-  opacity: 0;
-  transform: translateY(40px);
-  transition: opacity 0.8s ease, transform 0.8s ease;
-}
-
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
+@media screen and (prefers-reduced-motion: no-preference) {
+  .reveal.visible {
+    animation: fadeInUp 0.8s ease;
+  }
 }
 
 .p-back-to-top {
@@ -1175,6 +1170,7 @@
   box-shadow: var(--glow);
   cursor: pointer;
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
   transition: opacity 180ms ease, border-color 180ms ease, color 180ms ease, background-color 180ms ease;
 }
@@ -1182,6 +1178,7 @@
 
 .p-back-to-top.visible {
   opacity: 1;
+  visibility: visible;
   pointer-events: auto;
 }
 
@@ -1347,8 +1344,4 @@
     color: #111;
   }
 
-  .reveal {
-    opacity: 1;
-    transform: none;
-  }
 }

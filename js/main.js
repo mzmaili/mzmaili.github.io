@@ -2,6 +2,18 @@
   // Force dark mode
   document.documentElement.setAttribute("data-theme", "dark");
 
+  if (location.origin === "https://zmaili.net") {
+    const measurementId = "G-413T2L7Z1T";
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", measurementId);
+    const tag = document.createElement("script");
+    tag.async = true;
+    tag.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;
+    document.head.appendChild(tag);
+  }
+
   // Mobile nav toggle
   const navToggle = document.querySelector(".nav-toggle");
   const siteNav = document.querySelector(".site-nav");
@@ -11,6 +23,7 @@
       navToggle.setAttribute("aria-expanded", String(!expanded));
       siteNav.classList.toggle("is-open");
     });
+    document.documentElement.classList.add("nav-ready");
   }
 
   // Reading progress bar
@@ -97,7 +110,7 @@
 
   // Scroll-reveal: animate sections when they enter viewport
   const revealElements = document.querySelectorAll(".reveal");
-  if (revealElements.length) {
+  if (revealElements.length && "IntersectionObserver" in window) {
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
@@ -117,6 +130,7 @@
       pBackToTop.classList.toggle("visible", window.scrollY > 400);
     };
     window.addEventListener("scroll", toggleBtn, { passive: true });
+    toggleBtn();
     pBackToTop.addEventListener("click", () => {
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
